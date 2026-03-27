@@ -6,12 +6,40 @@ import "./App.css";
 
 function App() {
   const [users, setUsers] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
 
   useEffect(() => {
-    fetch("https://jsonplaceholder.typicode.com/users")
-      .then((res) => res.json())
-      .then((data) => setUsers(data));
+    const fetchUsers = async () => {
+      try {
+        const res = await fetch("https://jsonplaceholder.typicode.com/users");
+
+        if (!res.ok) {
+          throw new Error("Failed to fetch users");
+        }
+
+        const data = await res.json();
+        setUsers(data);
+      } catch (err) {
+        console.error("API Error:", err);
+        setError("Something went wrong while fetching users");
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchUsers();
   }, []);
+
+  // 🔄 Loading UI
+  if (loading) {
+    return <h2 style={{ textAlign: "center" }}>Loading users...</h2>;
+  }
+
+  
+  if (error) {
+    return <h2 style={{ textAlign: "center", color: "red" }}>{error}</h2>;
+  }
 
   return (
     <Router>

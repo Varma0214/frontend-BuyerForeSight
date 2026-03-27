@@ -1,70 +1,100 @@
-# Getting Started with Create React App
+# 🚀 User Directory Dashboard
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A responsive **User Directory Dashboard** built using React that fetches and displays user data from an external API with search, sorting, and detailed user views.
 
-## Available Scripts
+---
 
-In the project directory, you can run:
+## 📌 Live API
 
-### `npm start`
+Data is fetched from:
+https://jsonplaceholder.typicode.com/users
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+---
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## ✨ Features
 
-### `npm test`
+* 📊 Display users in a clean table layout
+* 🔍 Search users by **name or email**
+* ↕️ Sort users by **Name** and **Company**
+* 👤 View detailed user information
+* ⚡ Fast and responsive UI
+* ❌ Error handling for API failures
+* ⏳ Loading state for better UX
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+---
 
-### `npm run build`
+## 🛠️ Tech Stack
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+* **React.js**
+* **React Router DOM**
+* **CSS (Custom Styling)**
+* **JavaScript (ES6+)**
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+---
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+## 📁 Project Structure
 
-### `npm run eject`
+```
+user-dashboard/
+├── src/
+│   ├── components/
+│   │   ├── UserTable.js
+│   │   ├── UserDetail.js
+│   ├── App.js
+│   ├── App.css
+│   ├── index.js
+```
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+---
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+## ⚙️ Installation & Setup
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+1. Clone the repository
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+```
+git clone https://github.com/your-username/user-dashboard.git
+```
 
-## Learn More
+2. Navigate into the project
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+```
+cd user-dashboard
+```
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+3. Install dependencies
 
-### Code Splitting
+```
+npm install
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+4. Start the development server
 
-### Analyzing the Bundle Size
+```
+npm start
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+---
 
-### Making a Progressive Web App
+## 🧠 Implementation Details
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+### 🔹 Component Structure
 
-### Advanced Configuration
+* `App.js` → Handles routing and API calls
+* `UserTable.js` → Displays user list with search & sorting
+* `UserDetail.js` → Displays detailed user information
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+### 🔹 State Management
 
-### Deployment
+* Used **React Hooks (`useState`, `useEffect`)**
+* Managed:
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+  * Users data
+  * Loading state
+  * Error state
+  * Search and sorting logic
 
-### `npm run build` fails to minify
+### 🔹 API Handling
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+* Used **async/await** for fetching data
+* Implemented **try-catch** for error handling
+* Displayed fallback UI for errors
